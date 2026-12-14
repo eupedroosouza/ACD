@@ -54,17 +54,6 @@ public class Util {
         return "[" + String.join(", ", entries) + "]";
     }
 
-    public static boolean checkOrdered(List<Number> a, List<Number> b) {
-        boolean check = true;
-        for (Number number : a) {
-            if (!b.contains(number)) {
-                check = false;
-                break;
-            }
-        }
-        return check;
-    }
-
     // Check if was ordered correctly with comparing with Java Streams native sort
     public static <T extends Comparable<T>> boolean checkOrderedByArrays(T[] orig, T[] ordered) {
         List<T> orderedByStreams = Arrays.stream(orig).sorted().toList();
@@ -81,6 +70,26 @@ public class Util {
         }
         return ord;
 
+    }
+
+    public static Integer minValue(Integer[] vec) {
+        Integer min = vec[0];
+        for (Integer val : vec) {
+            if (val < min) {
+                min = val;
+            }
+        }
+        return min;
+    }
+
+    public static Integer  maxValue(Integer[] vec) {
+        Integer max = vec[0];
+        for (Integer val : vec) {
+            if (val > max) {
+                max = val;
+            }
+        }
+        return max;
     }
 
 }

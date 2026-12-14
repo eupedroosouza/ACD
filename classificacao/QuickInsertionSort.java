@@ -1,5 +1,5 @@
 /**
- * Pedro de Souza Morreira
+ * Pedro de Souza Moreira
  *
  * O QuickSort utiliza chamadas recursivas e para entradas muito pequenas acaba gerando um overhead.
  * Para mitigar isso, o Insertion Sort pode ser utilizado, já que funciona de forma iterativa e em entradas

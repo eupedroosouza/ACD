@@ -1,25 +1,45 @@
-import java.util.List;
+import java.util.Arrays;
 
-public class SelectionSort extends SwapSort {
-    @Override
-    public void sort(List<Number> list) {
-        final int n = list.size();
+public class SelectionSort {
+
+    public static <T extends Comparable<T>> void sort(T[] A, Iteration iteration) {
+        int iterations = 0;
+        int swaps = 0;
+        final int n = A.length;
         for (int i = 0; i < n; i++) {
             int min = i;
             iterations++;
             for (int j = i + 1; j < n; j++) {
                 iterations++;
-                Number a = list.get(j);
-                Number b = list.get(min);
-                if (a.doubleValue() < b.doubleValue()) {
+                T a = A[j];
+                T b = A[min];
+                if (a.compareTo(b) < 0) {
                     min = j;
                 }
             }
-            Number a = list.get(i);
-            Number b = list.get(min);
-            list.set(min, a);
-            list.set(i, b);
+            T a = A[i];
+            T b = A[min];
+            A[min] = a;
+            A[i] = b;
             swaps++;
         }
+        if (iteration != null) {
+            iteration.setSwaps(swaps);
+            iteration.setIterations(iterations);
+        }
     }
+
+    public static <T extends Comparable<T>> void sort(T[] A) {
+        sort(A, null);
+    }
+
+    static void main() {
+        Integer[] arr = Util.integerArray(Util.ArrayType.RANDOM, 50);
+        Integer[] cpy = Arrays.copyOf(arr, arr.length);
+        System.out.println("Input: " + Util.arrayToString(arr));
+        sort(cpy);
+        System.out.println("Sorted: " + Util.arrayToString(cpy));
+        System.out.println("Ordered: " + (Util.checkOrderedByArrays(arr, cpy) ? "Successfully" : "Fail"));
+    }
+
 }

@@ -1,27 +1,46 @@
-import java.util.List;
+import java.util.Arrays;
 
-public class BubbleSort extends SwapSort {
+public class BubbleSort {
 
-    @Override
-    public void sort(List<Number> list) {
+    public static <T extends Comparable<T>> void sort(T[] A, Iteration iteration) {
+        int iterations = 0;
+        int swaps = 0;
         boolean change = true;
-        final int lastIndex = list.size() - 1; // index start with 0 (then last index is size - 1)
+        final int lastIndex = A.length - 1; // index start with 0 (then last index is size - 1)
         for (int i = 0; i < lastIndex && change; i++) {
             iterations++;
             change = false;
             for (int j = lastIndex; j > i; j--) {
                 iterations++;
                 int neighborIdx = j - 1;
-                Number a = list.get(j);
-                Number b = list.get(neighborIdx);
-                if (a.doubleValue() < b.doubleValue()) {
+                T a = A[j];
+                T b = A[neighborIdx];
+                if (a.compareTo(b) < 0) {
                     change = true;
-                    list.set(j, b);
-                    list.set(neighborIdx, a);
+                    A[j] = b;
+                    A[neighborIdx] = a;
                     swaps++;
                 }
             }
         }
+        if (iteration != null) {
+            iteration.setIterations(iterations);
+            iteration.setSwaps(swaps);
+        }
 
     }
+
+    public static <T extends Comparable<T>> void sort(T[] A) {
+        sort(A, null);
+    }
+
+    static void main() {
+        Integer[] arr = Util.integerArray(Util.ArrayType.RANDOM, 50);
+        Integer[] cpy = Arrays.copyOf(arr, arr.length);
+        System.out.println("Input: " + Util.arrayToString(arr));
+        sort(cpy);
+        System.out.println("Sorted: " + Util.arrayToString(cpy));
+        System.out.println("Ordered: " + (Util.checkOrderedByArrays(arr, cpy) ? "Successfully" : "Fail"));
+    }
+
 }
