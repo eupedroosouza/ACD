@@ -18,6 +18,9 @@
     - Extras
       - [QuickInsertionSort](https://github.com/eupedroosouza/ACD/blob/main/classificacao/QuickInsertionSort.java) - quick + insertion (para diminuir o overhead do QuickSort)
       - [Merge3Way](https://github.com/eupedroosouza/ACD/blob/main/classificacao/Merge3Way.java) - merge de 3 vias
+ - [Tries](https://github.com/eupedroosouza/ACD/tree/main/tries)
+     - [Trie](https://github.com/eupedroosouza/ACD/blob/main/tries/Trie.java)
+     - [TernarySearchTrie](https://github.com/eupedroosouza/ACD/blob/main/tries/TernarySearchTrie.java)
  - Trabalhos práticos
    - [ACD-TP1](https://github.com/eupedroosouza/ACD-TP1)
    - [ACD-TP3 (musik)](https://github.com/eupedroosouza/acd-tp3)
